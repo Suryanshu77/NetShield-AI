@@ -20,7 +20,7 @@ function Dashboard() {
             try {
 
                 const dashboardResponse = await axios.get(
-                    "http://127.0.0.1:8000/traffic/dashboard"
+                    "/traffic/dashboard"
                 );
 
                 setDashboardData(dashboardResponse.data);
@@ -30,7 +30,7 @@ function Dashboard() {
                 if (token) {
 
                     const userResponse = await axios.get(
-                        "http://127.0.0.1:8000/auth/me",
+                        "/auth/me",
                         {
                             headers: {
                                 Authorization: `Bearer ${token}`

@@ -14,12 +14,12 @@ function Analytics() {
 
         const token = localStorage.getItem("token");
 
-        axios.get("http://127.0.0.1:8000/traffic/dashboard")
+        axios.get("/traffic/dashboard")
         .then((res) => {
             setDashboardData(res.data);
         });
 
-        axios.get("http://127.0.0.1:8000/auth/me", {
+        axios.get("/auth/me", {
             headers: {
                 Authorization: `Bearer ${token}`
             }

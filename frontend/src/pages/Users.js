@@ -13,7 +13,7 @@ function Users() {
 
         const token = localStorage.getItem("token");
 
-        axios.get("http://127.0.0.1:8000/users", {
+        axios.get("/users", {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -25,7 +25,7 @@ function Users() {
             console.log(err);
         });
 
-        axios.get("http://127.0.0.1:8000/auth/me", {
+        axios.get("/auth/me", {
             headers: {
                 Authorization: `Bearer ${token}`
             }
