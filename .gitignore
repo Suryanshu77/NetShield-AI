@@ -30,3 +30,6 @@ backend/storage/models/*
 !backend/storage/datasets/.gitkeep
 !backend/storage/captures/.gitkeep
 !backend/storage/models/.gitkeep
+
+.pixi/
+check_import.py
