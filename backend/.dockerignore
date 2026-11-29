@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.test_netshield.db
+storage/datasets/*
+storage/captures/*
+storage/models/*
+!storage/datasets/.gitkeep
+!storage/captures/.gitkeep
+!storage/models/.gitkeep
+.env
+.git
+.gitignore
+alembic/versions/__pycache__/

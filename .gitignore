@@ -1,0 +1,32 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Environment
+.env
+backend/.env
+
+# Test artifacts
+backend/.test_netshield.db
+
+# Node
+node_modules/
+frontend/dist/
+!frontend/dist/
+!frontend/dist/**
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Storage (runtime data)
+backend/storage/datasets/*
+backend/storage/captures/*
+backend/storage/models/*
+!backend/storage/datasets/.gitkeep
+!backend/storage/captures/.gitkeep
+!backend/storage/models/.gitkeep

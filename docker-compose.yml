@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: netshield-postgres
+    environment:
+      POSTGRES_USER: netshield
+      POSTGRES_PASSWORD: netshield
+      POSTGRES_DB: netshield
+    ports:
+      - "5432:5432"
+    volumes:
+      - netshield_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netshield -d netshield"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: netshield-backend
+    environment:
+      NETSHIELD_DATABASE_URL: postgresql+psycopg://netshield:netshield@postgres:5432/netshield
+      NETSHIELD_SECRET_KEY: ${NETSHIELD_SECRET_KEY:-dev-only-change-me-in-production}
+      NETSHIELD_CORS_ORIGINS: http://localhost:5173,http://localhost:80
+      NETSHIELD_ENVIRONMENT: production
+      NETSHIELD_DEBUG: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - backend_storage:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    container_name: netshield-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  netshield_pgdata:
+  backend_storage:

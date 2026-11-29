@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: netshield-ai
+    env: python
+    rootDir: .
+    buildCommand: cd frontend && npm install && VITE_API_BASE_URL= npm run build && cd ../backend && pip install -r requirements.txt && python scripts/generate_sample_dataset.py
+    startCommand: cd backend && python -m alembic upgrade head && python -m uvicorn main:app --host 0.0.0.0 --port $PORT --no-use-colors
+    healthCheckPath: /health
+    envVars:
+      - key: NETSHIELD_DATABASE_URL
+        fromDatabase:
+          name: netshield-db
+          property: connectionString
+      - key: NETSHIELD_SECRET_KEY
+        generateValue: true
+      - key: NETSHIELD_CORS_ORIGINS
+        value: https://netshield-ai.onrender.com,http://localhost:5173
+      - key: NETSHIELD_ENVIRONMENT
+        value: production
+      - key: NETSHIELD_DEBUG
+        value: "false"
+
+databases:
+  - name: netshield-db
+    databaseName: netshield
+    user: netshield
+    plan: free
